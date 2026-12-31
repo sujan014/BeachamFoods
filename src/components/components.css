@@ -1,0 +1,115 @@
+@reference '../index.css';
+
+/* Toggle container */
+.theme-switch input {
+  display: none;
+}
+
+.toggle-label {
+  width: 80px;
+  height: 40px;
+  /* width: 64px;
+  height: 32px; */
+  /* background: #e5e7eb; */
+  background: #ffa500;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px;
+  cursor: pointer;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* Sun and moon icons */
+.sun,
+.moon {
+  font-size: 18px;
+  z-index: 1;
+  width: 24px;
+  width: 32px;
+  text-align: center;
+}
+
+.sun {
+  color: #f59e0b;
+}
+
+.moon {
+  color: #fff;
+}
+
+/* Sliding ball */
+.toggle-ball {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  width: 32px;
+  height: 32px;
+  background: white;
+  border-radius: 50%;
+  left: 4px;
+  transition: transform 0.3s ease;
+}
+
+/* Checked state */
+.theme-switch input:checked + .toggle-label {
+  background: #374151;
+}
+
+.theme-switch input:checked + .toggle-label .toggle-ball {
+  /* transform: translateX(32px); */
+  transform: translateX(40px);
+}
+
+.hero {
+  background-image: url('/src/assets/images/beef-wellington.jpg');
+  background-size: auto;
+  background-position: center;
+  background-repeat: repeat;
+  color: var(--text-hero);
+}
+
+#share-sides,
+#main-menu,
+#pub-classics {
+  @apply my-2 mt-5 scroll-mt-[280px];
+}
+.menu-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-2 cursor-pointer;
+}
+.menu-item {
+  @apply h-[200px] max-h-[250px] p-4 border border-(--accent-border) rounded-2xl flex justify-between items-center;
+}
+.price-tag {
+  color: var(--highlight);
+  background-color: var(--accent-bg);
+  @apply w-[150px] py-1.5 text-center
+    font-bold text-[clamp(1.2rem,2vw,2.5rem)] border rounded-2xl;
+}
+.price-tag-option {
+  color: var(--highlight);
+  background-color: var(--accent-bg);
+  @apply w-[clamp(200px,30%,500px)] max-h-[50%] py-1.5 text-center text-[clamp(1.2rem,2vw,1.5rem)] font-bold border rounded-2xl;
+}
+
+#food-modal {
+  width: min(90%, 500px);
+  height: min(60vh, 500px);
+  @apply fixed absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border border-(--accent-border) bg-(--card-bg) rounded-xl p-2;
+}
+.modal-card {
+  @apply flex flex-col gap-y-2 justify-center items-center;
+}
+
+.slider {
+  background-color: var(--scroll-bt-bg);
+  color: var(--scroll-bt-text);
+  @apply h-10 min-w-32 flex justify-center items-center border rounded-4xl cursor-pointer hover:-translate-y-1 font-bold;
+}
+
+.sides-svg,
+.main-food-svg {
+  @apply scale-80;
+}
